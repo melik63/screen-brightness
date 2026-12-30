@@ -58,7 +58,7 @@ static class Native
 // Errors only.
 static class Logger
 {
-    static readonly string LogPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "BrightnessKeys.log");
+    static readonly string LogPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "screen-brightness.log");
 
     public static void Write(string text)
     {
@@ -558,7 +558,7 @@ class SliderPanel : Form
         StartPosition = FormStartPosition.Manual;
         TopMost = true;
         KeyPreview = true;
-        Text = "BrightnessKeys";
+        Text = "Screen Brightness";
         Font = Theme.Font(14 * scale, true);
         together = new Toggle(scale);
         together.Text = "Регулировать вместе";
@@ -674,7 +674,7 @@ class HotkeyWindow : NativeWindow
     public event Action CloseRequested;
     public event Action PanelRequested;
 
-    public const string Title = "BrightnessKeysWindow";
+    public const string Title = "ScreenBrightnessWindow";
     public const int ShowPanel = 0x8001; // WM_APP + 1
 
     public HotkeyWindow() { CreateHandle(new CreateParams { Caption = Title }); }
@@ -699,7 +699,7 @@ class HotkeyWindow : NativeWindow
 
 class TrayApp : ApplicationContext
 {
-    const string SettingsKey = @"HKEY_CURRENT_USER\Software\BrightnessKeys";
+    const string SettingsKey = @"HKEY_CURRENT_USER\Software\ScreenBrightness";
 
     readonly Indicator indicator = new Indicator();
     readonly SliderPanel panel;
@@ -752,7 +752,7 @@ class TrayApp : ApplicationContext
         window.CloseRequested += Exit;
         if (!window.Register())
         {
-            MessageBox.Show("Не удалось занять Ctrl+Alt+Shift+F11/F12: сочетание использует другая программа.", "BrightnessKeys", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Не удалось занять Ctrl+Alt+Shift+F11/F12: сочетание использует другая программа.", "Screen Brightness", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
         Ready = true;
@@ -801,7 +801,7 @@ static class Program
         if (args.Length == 0 || !int.TryParse(args[0], out step) || step < 1 || step > 100) step = 5;
 
         bool first;
-        using (new Mutex(true, "Local\\BrightnessKeys", out first))
+        using (new Mutex(true, "Local\\ScreenBrightness", out first))
         {
             if (!first)
             {

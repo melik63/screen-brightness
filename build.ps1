@@ -1,4 +1,4 @@
-# Builds dist\BrightnessKeys-Setup-<Version>.exe
+# Builds dist\screen-brightness-setup-<Version>.exe
 # Needs .NET Framework 4.x (part of Windows 10/11) and Inno Setup 6.
 param(
     [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.0.1',
@@ -28,16 +28,16 @@ if (-not $Iscc) { throw 'ISCC.exe not found. Install Inno Setup 6: winget instal
 $info = Join-Path $build 'AssemblyInfo.cs'
 @"
 using System.Reflection;
-[assembly: AssemblyTitle("BrightnessKeys")]
-[assembly: AssemblyProduct("BrightnessKeys")]
+[assembly: AssemblyTitle("Screen Brightness")]
+[assembly: AssemblyProduct("Screen Brightness")]
 [assembly: AssemblyVersion("$Version.0")]
 [assembly: AssemblyFileVersion("$Version.0")]
 "@ | Out-File $info -Encoding utf8
 
-& $csc /nologo /target:winexe /optimize+ /codepage:65001 "/win32icon:$root\src\BrightnessKeys.ico" "/out:$build\BrightnessKeys.exe" "$root\src\BrightnessKeys.cs" $info
+& $csc /nologo /target:winexe /optimize+ /codepage:65001 "/win32icon:$root\src\screen-brightness.ico" "/out:$build\screen-brightness.exe" "$root\src\screen-brightness.cs" $info
 if ($LASTEXITCODE -ne 0) { throw "csc failed: $LASTEXITCODE" }
 
-& $Iscc /Qp "/DAppVersion=$Version" "$root\installer\BrightnessKeys.iss"
+& $Iscc /Qp "/DAppVersion=$Version" "$root\installer\screen-brightness.iss"
 if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
 
-Get-FileHash (Join-Path $dist "BrightnessKeys-Setup-$Version.exe") -Algorithm SHA256 | Format-List Path, Hash
+Get-FileHash (Join-Path $dist "screen-brightness-setup-$Version.exe") -Algorithm SHA256 | Format-List Path, Hash

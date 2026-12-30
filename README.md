@@ -1,4 +1,4 @@
-# BrightnessKeys
+# Screen Brightness
 
 Регулировка яркости внешних мониторов в Windows: горячими клавишами и ползунками из трея. Программа управляет мониторами по DDC/CI, то есть меняет ту же яркость, что и меню самого монитора.
 
@@ -10,12 +10,12 @@
 
 ## Установка
 
-1. Скачайте `BrightnessKeys-Setup-<версия>.exe` со страницы [Releases](https://github.com/melik63/screen-brightness/releases) и запустите. Права администратора не нужны.
+1. Скачайте `screen-brightness-setup-<версия>.exe` со страницы [Releases](https://github.com/melik63/screen-brightness/releases) и запустите. Права администратора не нужны.
 2. Оставьте или снимите галочку «Запускать автоматически при входе в Windows».
 
 Установщик не подписан, поэтому SmartScreen может показать предупреждение: «Подробнее» → «Выполнить в любом случае».
 
-Программа ставится в `%LOCALAPPDATA%\Programs\BrightnessKeys`. Удаление: «Параметры → Приложения» или `unins000.exe` в этой папке. Перед удалением программа закрывается и возвращает яркость 100%.
+Программа ставится в `%LOCALAPPDATA%\Programs\screen-brightness`. Удаление: «Параметры → Приложения» или `unins000.exe` в этой папке. Перед удалением программа закрывается и возвращает яркость 100%.
 
 **Требования:** Windows 10 или 11 и монитор с включённым DDC/CI (настройка в меню монитора).
 
@@ -25,9 +25,9 @@
 
 ## Параметры
 
-Шаг в процентах можно передать аргументом: `BrightnessKeys.exe 10`.
+Шаг в процентах можно передать аргументом: `screen-brightness.exe 10`.
 
-Ошибки пишутся в `BrightnessKeys.log` рядом с программой. Если ошибок не было, файла нет.
+Ошибки пишутся в `screen-brightness.log` рядом с программой. Если ошибок не было, файла нет.
 
 ## Сборка
 
@@ -43,7 +43,7 @@ winget install JRSoftware.InnoSetup
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Version 0.0.1
 ```
 
-Результат: `dist\BrightnessKeys-Setup-0.0.1.exe`. Если Inno Setup стоит в нестандартной папке, укажите путь: `-Iscc "D:\Inno Setup 6\ISCC.exe"`.
+Результат: `dist\screen-brightness-setup-0.0.1.exe`. Если Inno Setup стоит в нестандартной папке, укажите путь: `-Iscc "D:\Inno Setup 6\ISCC.exe"`.
 
 ## Выпуск версии
 
@@ -58,8 +58,8 @@ git push origin v0.0.2
 
 | Путь | Что это |
 |---|---|
-| `src/BrightnessKeys.cs` | исходный код программы |
-| `src/BrightnessKeys.ico` | значок |
-| `installer/BrightnessKeys.iss` | сценарий установщика Inno Setup |
+| `src/screen-brightness.cs` | исходный код программы |
+| `src/screen-brightness.ico` | значок |
+| `installer/screen-brightness.iss` | сценарий установщика Inno Setup |
 | `build.ps1` | сборка программы и установщика |
 | `.github/workflows/release.yml` | сборка релиза по тегу |

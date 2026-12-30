@@ -28,4 +28,8 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME (Get-Item dist\*.exe).FullName --title $env:GITHUB_REF_NAME --generate-notes
+        run: |
+          # A moved tag replaces its release
+          $existing = gh release list --json tagName --jq '.[].tagName'
+          if ($existing -contains $env:GITHUB_REF_NAME) { gh release delete $env:GITHUB_REF_NAME --yes }
+          gh release create $env:GITHUB_REF_NAME (Get-Item dist\*.exe).FullName --title "Screen Brightness $env:GITHUB_REF_NAME" --generate-notes
